@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inayatullah | Creative Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #05060a;
+    color: #e8e8f0;
+    overflow-x: hidden;
+  }
+
+  /* Background blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    z-index: 0;
+    animation: float 12s ease-in-out infinite;
+  }
+  .blob1 { width: 400px; height: 400px; background: #7c3aed; top: -100px; left: -100px; }
+  .blob2 { width: 350px; height: 350px; background: #06b6d4; bottom: -80px; right: -80px; animation-delay: -4s; }
+  .blob3 { width: 300px; height: 300px; background: #ec4899; top: 40%; left: 50%; animation-delay: -8s; opacity: 0.2; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -40px) scale(1.1); }
+  }
+
+  nav, section, footer { position: relative; z-index: 1; }
+
+  /* Navbar */
+  nav {
+    position: fixed;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 1000px;
+    background: rgba(20, 20, 30, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+  }
+  nav .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  nav ul { display: flex; gap: 25px; list-style: none; }
+  nav ul a {
+    color: #b8b8c8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: #a78bfa; }
+
+  /* Sections */
+  section {
+    padding: 120px 30px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 45px;
+  }
+  h2 .grad {
+    background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hero */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 140px;
+  }
+  .hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    width: 100%;
+  }
+  .hero-text { flex: 1; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: #c4b5fd;
+    margin-bottom: 25px;
+    width: fit-content;
+  }
+  .badge .dot {
+    width: 8px; height: 8px;
+    background: #22d3ee;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(34, 211, 238, 0); }
+  }
+  #hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  #hero h1 .grad {
+    background: linear-gradient(90deg, #a78bfa 0%, #22d3ee 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  #hero p {
+    color: #9a9aae;
+    font-size: 1.15rem;
+    max-width: 550px;
+    margin-bottom: 35px;
+  }
+  .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(124, 58, 237, 0.6);
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e8e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+  }
+
+  /* =========================================
+     GLOWING PHOTO CIRCLE (ANIMATED LIGHTING) 
+     ========================================= */
+  .photo-wrap {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatPhoto 5s ease-in-out infinite; /* Photo halki si float karegi */
+  }
+
+  /* 1. Ghoomti hui rangeen light (Rotating Gradient) */
+  .photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px; 
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 10%, #a78bfa 30%, #22d3ee 50%, #ec4899 70%, transparent 90%);
+    animation: spinLight 3s linear infinite; /* Infinite ghoomti rahegi */
+    z-index: 0;
+  }
+
+  /* 2. Bahar ki taraf aati hui glow (Pulsing Glow) */
+  .photo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -25px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167,139,250,0.5), transparent 70%);
+    animation: glowPulse 2s ease-in-out infinite; /* Infinite pulse karegi */
+    z-index: -1;
+  }
+
+  /* Animations */
+  @keyframes spinLight { 
+    0% { transform: rotate(0deg); } 
+    100% { transform: rotate(360deg); } 
+  }
+  
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  @keyframes floatPhoto {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Photo */
+  .photo-wrap img {
+    position: relative;
+    z-index: 1;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 15%; 
+    border: 4px solid #05060a;
+    background: #14141f;
+  }
+
+  /* Glass card base */
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+  }
+
+  #about .glass { padding: 35px; color: #b8b8c8; font-size: 1.05rem; line-height: 1.8; }
+  #about .glass strong { color: #a78bfa; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .skill { padding: 22px; transition: transform 0.3s, border-color 0.3s; }
+  .skill:hover { transform: translateY(-6px); border-color: rgba(167, 139, 250, 0.5); }
+  .skill .icon { font-size: 1.6rem; margin-bottom: 10px; }
+  .skill h4 { font-family: 'Space Grotesk', sans-serif; color: #fff; margin-bottom: 12px; font-size: 1rem; }
+  .bar { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 3px; overflow: hidden; }
+  .bar span {
+    display: block; height: 100%; background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    border-radius: 3px; animation: fill 1.8s ease forwards; width: 0;
+  }
+  @keyframes fill { to { width: var(--w); } }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .project { padding: 26px; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+  .project::before {
+    content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project:hover::before { opacity: 1; }
+  .project:hover { transform: translateY(-8px); border-color: rgba(34, 211, 238, 0.5); }
+  .project .tag {
+    display: inline-block; font-size: 0.75rem; padding: 4px 12px; border-radius: 20px;
+    background: rgba(34, 211, 238, 0.15); color: #67e8f9; margin-bottom: 14px;
+  }
+  .project h3 { font-family: 'Space Grotesk', sans-serif; color: #fff; margin-bottom: 8px; font-size: 1.2rem; position: relative; }
+  .project p { color: #9a9aae; font-size: 0.9rem; margin-bottom: 18px; position: relative; }
+  .project a { color: #a78bfa; text-decoration: none; font-weight: 600; font-size: 0.9rem; position: relative; }
+  .project a:hover { color: #22d3ee; }
+
+  #contact { text-align: center; }
+  #contact .glass { padding: 50px 30px; }
+  #contact p { color: #9a9aae; margin-bottom: 25px; }
+  .socials { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+  .socials a {
+    padding: 12px 24px; border-radius: 12px; background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12); color: #e8e8f0; text-decoration: none; font-weight: 500; transition: all 0.3s;
+  }
+  .socials a:hover { background: linear-gradient(135deg, #7c3aed, #06b6d4); border-color: transparent; transform: translateY(-3px); }
+
+  footer { text-align: center; padding: 40px 20px; color: #666; font-size: 0.85rem; }
+
+  /* Mobile */
+  @media (max-width: 850px) {
+    nav { padding: 12px 18px; }
+    nav ul { gap: 14px; }
+    nav ul a { font-size: 0.78rem; }
+    section { padding: 90px 20px 60px; }
+    #hero h1 { font-size: 2.6rem; }
+    h2 { font-size: 1.7rem; }
+    .blob { filter: blur(80px); }
+    
+    .hero-content { flex-direction: column-reverse; text-align: center; gap: 40px; }
+    #hero .hero-text { text-align: center; }
+    #hero .badge { margin-left: auto; margin-right: auto; }
+    #hero p { margin-left: auto; margin-right: auto; }
+    .btn-group { justify-content: center; }
+    
+    .photo-wrap { width: 260px; height: 260px; margin-top: 20px; }
+    .photo-wrap img { width: 240px; height: 240px; }
+  }
+    /* Floating WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    animation: whatsappPulse 2s infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #20b858;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+  }
+
+  @keyframes whatsappPulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Inayatullah</div>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="badge"><span class="dot"></span> Available for work</div>
+      <h1>Hi, I'm <span class="grad">Inayatullah</span><br>Creative Developer</h1>
+      <p>I design and build modern, fast, and beautiful websites. Turning ideas into pixel-perfect experiences.</p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">🚀 View Projects</a>
+        <a href="#contact" class="btn btn-ghost">💬 Let's Talk</a>
+      </div>
+    </div>
+
+    <!-- Glowing Photo Circle -->
+    <div class="photo-wrap">
+      <!-- Yahan aapki photo hai -->
+      <img src="photo,jpg.jpg" alt="Inayatullah">
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>About <span class="grad">Me</span></h2>
+  <div class="glass">
+    <p>I'm <strong>Inayatullah</strong>, a passionate web developer who loves crafting clean and modern web experiences. I work with <strong>HTML, CSS, JavaScript, React, and Node.js</strong> to bring ideas to life. I believe good design is invisible — it just works.</p>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2>My <span class="grad">Skills</span></h2>
+  <div class="skills-grid">
+    <div class="skill glass">
+      <div class="icon">🎨</div>
+      <h4>HTML & CSS</h4>
+      <div class="bar"><span style="--w:95%"></span></div>
+    </div>
+    <div class="skill glass">
+      <div class="icon">⚡</div>
+      <h4>JavaScript</h4>
+      <div class="bar"><span style="--w:88%"></span></div>
+    </div>
+    <div class="skill glass">
+      <div class="icon">⚛️</div>
+      <h4>React</h4>
+      <div class="bar"><span style="--w:82%"></span></div>
+    </div>
+    <div class="skill glass">
+      <div class="icon">🟢</div>
+      <h4>Node.js</h4>
+      <div class="bar"><span style="--w:75%"></span></div>
+    </div>
+    <div class="skill glass">
+      <div class="icon">🔧</div>
+      <h4>Git & GitHub</h4>
+      <div class="bar"><span style="--w:85%"></span></div>
+    </div>
+    <div class="skill glass">
+      <div class="icon">📱</div>
+      <h4>Responsive Design</h4>
+      <div class="bar"><span style="--w:92%"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2>Featured <span class="grad">Projects</span></h2>
+  <div class="projects-grid">
+    <div class="project glass">
+      <span class="tag">Web App</span>
+      <h3>Portfolio Website</h3>
+      <p>A modern personal portfolio built with clean HTML, CSS and JavaScript.</p>
+      <a href="#">View Project →</a>
+    </div>
+    <div class="project glass">
+      <span class="tag">JavaScript</span>
+      <h3>Todo App</h3>
+      <p>A simple task manager with add, delete and complete features.</p>
+      <a href="#">View Project →</a>
+    </div>
+    <div class="project glass">
+      <span class="tag">API</span>
+      <h3>Weather App</h3>
+      <p>Live weather app using a public weather API and JavaScript.</p>
+      <a href="#">View Project →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Get In <span class="grad">Touch</span></h2>
+  <div class="glass" style="padding: 50px 30px;">
+    <p style="color: #9a9aae; margin-bottom: 25px;">Have a project in mind or just want to say hi? Message me directly on WhatsApp!</p>
+    
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/923153894497?text=Assalam%20o%20Alaikum%20Inayatullah,%20mujhe%20aap%20se%20baat%20karni%20hai" target="_blank" class="btn btn-primary" style="background: #25D366; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); font-size: 1.1rem; padding: 15px 40px;">
+      💬 Message on WhatsApp
+    </a>
+
+    <div class="socials" style="margin-top: 30px;">
+      <a href="mailto:inayat@example.com">📧 Email</a>
+      <a href="https://github.com/" target="_blank">💻 GitHub</a>
+      <a href="https://linkedin.com/" target="_blank">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Inayatullah — Built with 💜
+</footer>
+
+</body>
+</html>
